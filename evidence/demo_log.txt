@@ -1,0 +1,111 @@
+2026-12-27T16:08:42.223Z === IoT Reliable MQTT Telemetry Demo ===
+2026-12-27T16:08:42.237Z [BROKER] Listening on mqtt://127.0.0.1:50883
+2026-12-27T16:08:42.242Z [BROKER] Client connected: telemetry-subscriber-01
+2026-12-27T16:08:42.243Z [BROKER] telemetry-subscriber-01 subscribed to "iot/+/telemetry" (QoS 1)
+2026-12-27T16:08:42.243Z [SUB] Ready and subscribed to "iot/+/telemetry"
+2026-12-27T16:08:42.399Z --- PHASE 1: Live MQTT Publishing ---
+2026-12-27T16:08:42.401Z [SENSOR] Connecting to mqtt://127.0.0.1:50883...
+2026-12-27T16:08:42.403Z [BROKER] Client connected: sensor-01
+2026-12-27T16:08:42.404Z [SENSOR] Connected to broker (queue=0)
+2026-12-27T16:08:42.485Z [SENSOR] Publishing seq=1 [LIVE] temp=23.96C humidity=58.1%
+2026-12-27T16:08:42.494Z [SENSOR] PUBACK seq=1 (live)
+2026-12-27T16:08:42.495Z [SUB] Received seq=1 [LIVE] temp=23.96C humidity=58.1%
+2026-12-27T16:08:42.686Z [SENSOR] Publishing seq=2 [LIVE] temp=24.37C humidity=57.7%
+2026-12-27T16:08:42.694Z [SENSOR] PUBACK seq=2 (live)
+2026-12-27T16:08:42.697Z [SUB] Received seq=2 [LIVE] temp=24.37C humidity=57.7%
+2026-12-27T16:08:42.887Z [SENSOR] Publishing seq=3 [LIVE] temp=24.68C humidity=57.1%
+2026-12-27T16:08:42.892Z [SENSOR] PUBACK seq=3 (live)
+2026-12-27T16:08:42.893Z [SUB] Received seq=3 [LIVE] temp=24.68C humidity=57.1%
+2026-12-27T16:08:43.087Z [SENSOR] Publishing seq=4 [LIVE] temp=24.86C humidity=56.3%
+2026-12-27T16:08:43.097Z [SENSOR] PUBACK seq=4 (live)
+2026-12-27T16:08:43.098Z [SUB] Received seq=4 [LIVE] temp=24.86C humidity=56.3%
+2026-12-27T16:08:43.271Z --- PHASE 2: Simulating Broker/Network Outage ---
+2026-12-27T16:08:43.273Z [BROKER] Stopped
+2026-12-27T16:08:43.274Z [SENSOR] Connection lost. Entering offline buffer + backoff mode.
+2026-12-27T16:08:43.274Z [SENSOR] Next reconnect in 325ms (backoff attempt 1)
+2026-12-27T16:08:43.274Z [SUB] Disconnected. Reconnecting in 73ms...
+2026-12-27T16:08:43.274Z [BROKER] Client disconnected: sensor-01
+2026-12-27T16:08:43.274Z [BROKER] Client disconnected: telemetry-subscriber-01
+2026-12-27T16:08:43.343Z [SENSOR] Buffered offline seq=5 (queue=1, connected=false)
+2026-12-27T16:08:43.585Z [SENSOR] Buffered offline seq=6 (queue=2, connected=false)
+2026-12-27T16:08:43.614Z [SENSOR] Reconnect attempt #1 to 127.0.0.1:50883...
+2026-12-27T16:08:43.616Z [SENSOR] Socket error: ECONNREFUSED
+2026-12-27T16:08:43.617Z [SENSOR] Next reconnect in 512ms (backoff attempt 2)
+2026-12-27T16:08:43.826Z [SENSOR] Buffered offline seq=7 (queue=3, connected=false)
+2026-12-27T16:08:44.086Z [SENSOR] Buffered offline seq=8 (queue=4, connected=false)
+2026-12-27T16:08:44.138Z [SENSOR] Reconnect attempt #2 to 127.0.0.1:50883...
+2026-12-27T16:08:44.140Z [SENSOR] Socket error: ECONNREFUSED
+2026-12-27T16:08:44.140Z [SENSOR] Next reconnect in 1176ms (backoff attempt 3)
+2026-12-27T16:08:44.326Z [SENSOR] Buffered offline seq=9 (queue=5, connected=false)
+2026-12-27T16:08:45.318Z [SENSOR] Reconnect attempt #3 to 127.0.0.1:50883...
+2026-12-27T16:08:45.320Z [SENSOR] Socket error: ECONNREFUSED
+2026-12-27T16:08:45.320Z [SENSOR] Next reconnect in 1822ms (backoff attempt 4)
+2026-12-27T16:08:45.458Z [DEMO] Readings queued safely offline before recovery: 5
+2026-12-27T16:08:45.458Z --- PHASE 3: Restoring Broker & Verifying Recovery ---
+2026-12-27T16:08:45.461Z [BROKER] Listening on mqtt://127.0.0.1:50883
+2026-12-27T16:08:45.610Z [BROKER] Client connected: telemetry-subscriber-01
+2026-12-27T16:08:45.611Z [BROKER] telemetry-subscriber-01 subscribed to "iot/+/telemetry" (QoS 1)
+2026-12-27T16:08:45.611Z [SUB] Ready and subscribed to "iot/+/telemetry"
+2026-12-27T16:08:47.144Z [SENSOR] Reconnect attempt #4 to 127.0.0.1:50883...
+2026-12-27T16:08:47.147Z [BROKER] Client connected: sensor-01
+2026-12-27T16:08:47.147Z [SENSOR] Reconnected! Flushing 5 buffered reading(s)...
+2026-12-27T16:08:47.148Z [SENSOR] Publishing seq=5 [FLUSH] temp=24.89C humidity=55.3%
+2026-12-27T16:08:47.163Z [SENSOR] PUBACK seq=5 (flushed from buffer, remaining=4)
+2026-12-27T16:08:47.163Z [SENSOR] Publishing seq=6 [FLUSH] temp=24.77C humidity=54.3%
+2026-12-27T16:08:47.168Z [SUB] Received seq=5 [BUFFERED] temp=24.89C humidity=55.3%
+2026-12-27T16:08:47.177Z [SENSOR] PUBACK seq=6 (flushed from buffer, remaining=3)
+2026-12-27T16:08:47.177Z [SENSOR] Publishing seq=7 [FLUSH] temp=24.51C humidity=53.3%
+2026-12-27T16:08:47.179Z [SUB] Received seq=6 [BUFFERED] temp=24.77C humidity=54.3%
+2026-12-27T16:08:47.189Z [SENSOR] PUBACK seq=7 (flushed from buffer, remaining=2)
+2026-12-27T16:08:47.190Z [SENSOR] Publishing seq=8 [FLUSH] temp=24.14C humidity=52.3%
+2026-12-27T16:08:47.193Z [SUB] Received seq=7 [BUFFERED] temp=24.51C humidity=53.3%
+2026-12-27T16:08:47.198Z [SENSOR] PUBACK seq=8 (flushed from buffer, remaining=1)
+2026-12-27T16:08:47.198Z [SENSOR] Publishing seq=9 [FLUSH] temp=23.7C humidity=51.4%
+2026-12-27T16:08:47.199Z [SUB] Received seq=8 [BUFFERED] temp=24.14C humidity=52.3%
+2026-12-27T16:08:47.203Z [SENSOR] PUBACK seq=9 (flushed from buffer, remaining=0)
+2026-12-27T16:08:47.204Z [SUB] Received seq=9 [BUFFERED] temp=23.7C humidity=51.4%
+2026-12-27T16:08:47.233Z --- PHASE 4: Post-Recovery Live Publishing ---
+2026-12-27T16:08:47.245Z [SENSOR] Publishing seq=10 [LIVE] temp=23.23C humidity=50.6%
+2026-12-27T16:08:47.253Z [SENSOR] PUBACK seq=10 (live)
+2026-12-27T16:08:47.254Z [SUB] Received seq=10 [LIVE] temp=23.23C humidity=50.6%
+2026-12-27T16:08:47.456Z [SENSOR] Publishing seq=11 [LIVE] temp=22.8C humidity=50.1%
+2026-12-27T16:08:47.464Z [SENSOR] PUBACK seq=11 (live)
+2026-12-27T16:08:47.473Z [SUB] Received seq=11 [LIVE] temp=22.8C humidity=50.1%
+2026-12-27T16:08:47.664Z [SENSOR] Publishing seq=12 [LIVE] temp=22.44C humidity=49.8%
+2026-12-27T16:08:47.670Z [SENSOR] PUBACK seq=12 (live)
+2026-12-27T16:08:47.671Z [SUB] Received seq=12 [LIVE] temp=22.44C humidity=49.8%
+2026-12-27T16:08:47.847Z --- VERIFICATION SUMMARY ---
+2026-12-27T16:08:47.848Z {
+  "generatedAt": "2026-12-27T16:08:47.847Z",
+  "deviceId": "sensor-01",
+  "topic": "iot/sensor-01/telemetry",
+  "protocol": "MQTT 3.1.1 (QoS 1)",
+  "totalGenerated": 12,
+  "totalAckedByBroker": 12,
+  "totalUniqueReceived": 12,
+  "duplicatesIgnored": 0,
+  "missingSeqs": [],
+  "inStrictOrder": true,
+  "queueDepthDuringOutage": 5,
+  "bufferedSeqsRecovered": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "droppedOverflow": 0,
+  "reconnectAttempts": 4,
+  "reconnectSuccesses": 1,
+  "backoffDelaysMs": [
+    325,
+    512,
+    1176,
+    1822
+  ],
+  "subscriberRecovered": true,
+  "sensorRecovered": true,
+  "remainingOfflineBuffer": 0,
+  "passed": true
+}
+2026-12-27T16:08:47.852Z [BROKER] Stopped

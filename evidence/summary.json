@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-27T16:08:47.847Z",
+  "deviceId": "sensor-01",
+  "topic": "iot/sensor-01/telemetry",
+  "protocol": "MQTT 3.1.1 (QoS 1)",
+  "totalGenerated": 12,
+  "totalAckedByBroker": 12,
+  "totalUniqueReceived": 12,
+  "duplicatesIgnored": 0,
+  "missingSeqs": [],
+  "inStrictOrder": true,
+  "queueDepthDuringOutage": 5,
+  "bufferedSeqsRecovered": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "droppedOverflow": 0,
+  "reconnectAttempts": 4,
+  "reconnectSuccesses": 1,
+  "backoffDelaysMs": [
+    325,
+    512,
+    1176,
+    1822
+  ],
+  "subscriberRecovered": true,
+  "sensorRecovered": true,
+  "remainingOfflineBuffer": 0,
+  "passed": true
+}

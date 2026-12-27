@@ -1,0 +1,17 @@
+{
+  "name": "iot-reliable-mqtt-telemetry",
+  "version": "1.0.0",
+  "description": "Embedded Systems & IoT telemetry node with MQTT 3.1.1 publishing, exponential backoff reconnect, and persistent offline FIFO buffering.",
+  "type": "commonjs",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "broker": "node src/broker.js",
+    "subscriber": "node src/subscriber.js",
+    "sensor": "node src/sensor.js",
+    "test": "node --test test/reliability.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
